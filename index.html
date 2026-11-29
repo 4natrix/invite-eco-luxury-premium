@@ -1175,51 +1175,59 @@
         });
 
         // 6. Форма RSVP
-        document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
-            e.preventDefault();
+document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
+    e.preventDefault();
 
-            const name = document.getElementById("name").value.trim();
-            const phone = document.getElementById("phone").value.trim();
-            const guests = document.getElementById("guests").value;
-            const message = document.getElementById("message").value.trim();
-            const respBox = document.getElementById("formResponse");
+    const name = document.getElementById("name").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const guests = document.getElementById("guests").value;
+    const message = document.getElementById("message").value.trim();
+    const respBox = document.getElementById("formResponse");
 
-            if (!EVENT_CONFIG.googleScriptUrl) {
-                const targetWa = (EVENT_CONFIG.organizer && EVENT_CONFIG.organizer.waNumber) || EVENT_CONFIG.person1.waNumber;
-                const text =
-                    `Здравствуйте! Подтверждаю участие (${EVENT_CONFIG.footerTitle}):\n` +
-                    `• Имя: ${name}\n` +
-                    `• Телефон: ${phone}\n` +
-                    `• Гостей: ${guests}` +
-                    (message ? `\n• Пожелание: ${message}` : "");
+    if (!EVENT_CONFIG.googleScriptUrl) {
+        const targetWa = (EVENT_CONFIG.organizer && EVENT_CONFIG.organizer.waNumber) || EVENT_CONFIG.person1.waNumber;
+        const text =
+            `Здравствуйте! Подтверждаю участие (${EVENT_CONFIG.footerTitle}):\n` +
+            `• Имя: ${name}\n` +
+            `• Телефон: ${phone}\n` +
+            `• Гостей: ${guests}` +
+            (message ? `\n• Пожелание: ${message}` : "");
 
-                window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(text)}`, "_blank");
-                respBox.innerHTML = `<div style="color: #7f8c6b; padding: 15px; border: 1px solid #7f8c6b;">Открыли WhatsApp для отправки подтверждения, ${name}!</div>`;
-                this.reset();
-                return;
-            }
+        window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(text)}`, "_blank");
+        respBox.innerHTML = `<div style="color: #7f8c6b; padding: 15px; border: 1px solid #7f8c6b;">Открыли WhatsApp для отправки подтверждения, ${name}!</div>`;
+        this.reset();
+        return;
+    }
 
-            const submitBtn = this.querySelector(".submit-btn");
-            const originalText = submitBtn.innerHTML;
-            submitBtn.innerHTML = "Отправка...";
-            submitBtn.disabled = true;
+    const submitBtn = this.querySelector(".submit-btn");
+    const originalText = submitBtn.innerHTML;
+    submitBtn.innerHTML = "Отправка...";
+    submitBtn.disabled = true;
 
-            try {
-                await fetch(EVENT_CONFIG.googleScriptUrl, {
-                    method: "POST",
-                    mode: "no-cors",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ name, phone, guests, message, event: EVENT_CONFIG.footerTitle })
-                });
-                respBox.innerHTML = `<div style="color: #7f8c6b; padding: 15px; border: 1px solid #7f8c6b;"><i class="fas fa-check-circle"></i> Спасибо, ${name}! Ждем вас</div>`;
-                this.reset();
-            } catch (err) {
-                respBox.innerHTML = `<div style="color: #b85c38; padding: 15px; border: 1px solid #b85c38;"><i class="fas fa-exclamation-triangle"></i> Ошибка отправки. Напишите нам в WhatsApp.</div>`;
-            } finally {
-                submitBtn.innerHTML = originalText;
-                submitBtn.disabled = false;
-            }
+    try {
+        await fetch(EVENT_CONFIG.googleScriptUrl, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                sheetId: EVENT_CONFIG.sheetId,
+                sheetName: EVENT_CONFIG.sheetName,
+                name,
+                phone,
+                guests,
+                message,
+                event: EVENT_CONFIG.footerTitle
+            })
         });
+        respBox.innerHTML = `<div style="color: #7f8c6b; padding: 15px; border: 1px solid #7f8c6b;"><i class="fas fa-check-circle"></i> Спасибо, ${name}! Ждем вас</div>`;
+        this.reset();
+    } catch (err) {
+        respBox.innerHTML = `<div style="color: #b85c38; padding: 15px; border: 1px solid #b85c38;"><i class="fas fa-exclamation-triangle"></i> Ошибка отправки. Напишите нам в WhatsApp.</div>`;
+    } finally {
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+    }
+});
     </script>
 </body>
 </html>
