@@ -743,9 +743,10 @@
     <!-- ГЕРОЙ -->
     <section class="hero">
         <div class="hero-content">
-            <div class="hero-pre" style="margin-bottom: 20px;">ЭКО-СВАДЬБА В ГОРАХ</div>
-            <h1 class="hero-names">АЙБЕК <span class="hero-and">&</span> АЙГЕРИМ</h1>
-            <div class="hero-date">26 июня 2026</div>
+            <div id="guestGreeting" style="display: none; margin-bottom: 12px; font-weight: 500;"></div>
+            <div class="hero-pre" id="heroPre" style="margin-bottom: 20px;"></div>
+            <h1 class="hero-names" id="heroTitle"></h1>
+            <div class="hero-date" id="heroDate"></div>
             
             <div class="timer-section">
                 <div class="timer-grid">
@@ -781,7 +782,6 @@
             <div class="section-divider"></div>
             
             <div class="timeline-grid">
-                <!-- 1 -->
                 <div class="timeline-row">
                     <div class="timeline-image-small" style="background-image: url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=200');"></div>
                     <div class="timeline-content">
@@ -790,7 +790,6 @@
                         <div class="timeline-desc">Приветственный напиток, знакомство</div>
                     </div>
                 </div>
-                <!-- 2 -->
                 <div class="timeline-row reverse">
                     <div class="timeline-image-small" style="background-image: url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=200');"></div>
                     <div class="timeline-content">
@@ -799,7 +798,6 @@
                         <div class="timeline-desc">На фоне гор и леса</div>
                     </div>
                 </div>
-                <!-- 3 -->
                 <div class="timeline-row">
                     <div class="timeline-image-small" style="background-image: url('https://images.unsplash.com/photo-1519741497674-611481863552?w=200');"></div>
                     <div class="timeline-content">
@@ -808,7 +806,6 @@
                         <div class="timeline-desc">Высадка дерева, обмен кольцами</div>
                     </div>
                 </div>
-                <!-- 4 -->
                 <div class="timeline-row reverse">
                     <div class="timeline-image-small" style="background-image: url('https://images.unsplash.com/photo-1555244162-803834f70033?w=200');"></div>
                     <div class="timeline-content">
@@ -817,7 +814,6 @@
                         <div class="timeline-desc">Эко-закуски, живые соки</div>
                     </div>
                 </div>
-                <!-- 5 -->
                 <div class="timeline-row">
                     <div class="timeline-image-small" style="background-image: url('https://images.unsplash.com/photo-1509927083803-4bd519298ac9?w=200');"></div>
                     <div class="timeline-content">
@@ -826,7 +822,6 @@
                         <div class="timeline-desc">Акустическая музыка, костер</div>
                     </div>
                 </div>
-                <!-- 6 -->
                 <div class="timeline-row reverse">
                     <div class="timeline-image-small" style="background-image: url('https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=200');"></div>
                     <div class="timeline-content">
@@ -846,27 +841,18 @@
             <div class="section-subtitle">ДАТА</div>
             <div class="section-divider"></div>
             <div class="calendar-container">
-                <div class="calendar-date-large">26</div>
-                <div class="calendar-month-large">ИЮНЯ 2026</div>
+                <div class="calendar-date-large" id="calDay"></div>
+                <div class="calendar-month-large" id="calMonthYear"></div>
                 <div class="calendar-weekdays">
                     <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Вс</div>
                 </div>
-                <div class="calendar-days">
-                    <div></div><div></div><div>1</div><div>2</div><div>3</div><div>4</div><div>5</div>
-                    <div>6</div><div>7</div><div>8</div><div>9</div><div>10</div><div>11</div><div>12</div>
-                    <div>13</div><div>14</div><div>15</div><div>16</div><div>17</div><div>18</div><div>19</div>
-                    <div>20</div><div>21</div><div>22</div><div>23</div><div>24</div><div>25</div><div class="calendar-day highlight">26</div>
-                    <div>27</div><div>28</div><div>29</div><div>30</div><div></div><div></div>
-                </div>
-                <div style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #d4c8b8; display: flex; justify-content: space-around; font-family: 'Cardo', serif; flex-wrap: wrap; gap: 20px;">
-                    <div><strong>Сбор:</strong> 16:00</div>
-                    <div><strong>Церемония:</strong> 17:00</div>
-                </div>
+                <div class="calendar-days" id="calDays"></div>
+                <div id="calTimes" style="margin-top: 30px; padding-top: 20px; border-top: 2px solid #d4c8b8; display: flex; justify-content: space-around; font-family: 'Cardo', serif; flex-wrap: wrap; gap: 20px;"></div>
             </div>
         </div>
     </section>
     
-    <!-- ДРЕСС-КОД — НОВОЕ ФОТО ДЛЯ ДАМ -->
+    <!-- ДРЕСС-КОД -->
     <section class="dresscode-section section">
         <div class="container">
             <h2 class="section-title">Дресс-код</h2>
@@ -876,13 +862,12 @@
                 <div class="dresscode-card">
                     <div class="dresscode-image" style="background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=200');"></div>
                     <h3>Мужчины</h3>
-                    <p>Льняные костюмы, светлые тона</p>
+                    <p id="dressMen">Льняные костюмы, светлые тона</p>
                 </div>
                 <div class="dresscode-card">
-                    <!-- НОВОЕ СТИЛЬНОЕ ФОТО ДЛЯ ДАМ -->
                     <div class="dresscode-image" style="background-image: url('https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=200');"></div>
                     <h3>Дамы</h3>
-                    <p>Вечерние платья, пастельные тона</p>
+                    <p id="dressWomen">Вечерние платья, пастельные тона</p>
                 </div>
             </div>
         </div>
@@ -896,17 +881,17 @@
             <div class="section-divider"></div>
             
             <div class="location-card">
-                <div class="location-name">ЭКО-ПАРК «ЛЕСНАЯ СКАЗКА»</div>
-                <div class="location-address">Алматинская область, с. Карагайлы</div>
+                <div class="location-name" id="locName"></div>
+                <div class="location-address" id="locAddress"></div>
                 
                 <div class="location-buttons">
-                    <a href="https://yandex.kz/maps" target="_blank" class="location-btn">
+                    <a id="btnYandex" href="#" target="_blank" class="location-btn">
                         <i class="fas fa-map"></i> Яндекс Карты
                     </a>
-                    <a href="https://google.com/maps" target="_blank" class="location-btn">
+                    <a id="btnGoogle" href="#" target="_blank" class="location-btn">
                         <i class="fab fa-google"></i> Google Maps
                     </a>
-                    <a href="https://2gis.kz" target="_blank" class="location-btn">
+                    <a id="btn2gis" href="#" target="_blank" class="location-btn">
                         <i class="fas fa-location-dot"></i> 2GIS
                     </a>
                 </div>
@@ -958,32 +943,29 @@
             <div class="section-divider"></div>
             
             <div class="contact-couple">
-                <!-- Жених -->
                 <div class="contact-person">
-                    <h3>Айбек</h3>
-                    <div class="contact-role">ЖЕНИХ</div>
-                    <div class="contact-phone">+7 (777) 111-22-33</div>
-                    <a href="https://wa.me/77771112233" target="_blank" class="contact-wa">
+                    <h3 id="person1Name"></h3>
+                    <div class="contact-role" id="person1Role"></div>
+                    <div class="contact-phone" id="person1PhoneText"></div>
+                    <a id="person1Wa" href="#" target="_blank" class="contact-wa">
                         <i class="fab fa-whatsapp"></i> WhatsApp
                     </a>
                 </div>
                 
-                <!-- Невеста -->
                 <div class="contact-person">
-                    <h3>Айгерим</h3>
-                    <div class="contact-role">НЕВЕСТА</div>
-                    <div class="contact-phone">+7 (777) 444-55-66</div>
-                    <a href="https://wa.me/77774445566" target="_blank" class="contact-wa">
+                    <h3 id="person2Name"></h3>
+                    <div class="contact-role" id="person2Role"></div>
+                    <div class="contact-phone" id="person2PhoneText"></div>
+                    <a id="person2Wa" href="#" target="_blank" class="contact-wa">
                         <i class="fab fa-whatsapp"></i> WhatsApp
                     </a>
                 </div>
             </div>
             
-            <!-- Организатор -->
-            <div class="contact-organizer">
-                <p>Организатор — Айгуль</p>
-                <a href="https://wa.me/77771234567" target="_blank" class="organizer-wa">
-                    <i class="fab fa-whatsapp"></i> +7 (777) 123-45-67
+            <div class="contact-organizer" id="organizerBlock">
+                <p id="organizerText"></p>
+                <a id="organizerWa" href="#" target="_blank" class="organizer-wa">
+                    <i class="fab fa-whatsapp"></i> <span id="organizerPhoneText"></span>
                 </a>
             </div>
         </div>
@@ -991,9 +973,9 @@
     
     <!-- ФУТЕР -->
     <footer>
-        <div class="footer-names">АЙБЕК ✦ АЙГЕРИМ</div>
-        <div style="font-family: 'Lora', serif; font-style: italic; margin-bottom: 20px;">26 июня 2026 • Алматы</div>
-        <div style="font-family: 'Cardo', serif; font-style: italic;">В гармонии с природой</div>
+        <div class="footer-names" id="footerTitle"></div>
+        <div id="footerSub" style="font-family: 'Lora', serif; font-style: italic; margin-bottom: 20px;"></div>
+        <div id="footerTagline" style="font-family: 'Cardo', serif; font-style: italic;"></div>
     </footer>
     
     <!-- МУЗЫКА -->
@@ -1002,95 +984,239 @@
             <i class="fas fa-music"></i> <span>Музыка</span>
         </button>
         <audio id="bgMusic" loop>
-            <source src="https://assets.mixkit.co/music/854/854.mp3" type="audio/mpeg">
+            <source id="musicSource" src="https://assets.mixkit.co/music/854/854.mp3" type="audio/mpeg">
         </audio>
     </div>
     
     <script>
-        // Таймер
+        // ЕДИНЫЙ КОНФИГ — МЕНЯЕШЬ ТОЛЬКО ЕГО ПОД КАЖДЫЙ ЗАКАЗ
+        const EVENT_CONFIG = {
+            preTitle: "ЭКО-СВАДЬБА В ГОРАХ",
+            titleHTML: 'АЙБЕК <span class="hero-and">&</span> АЙГЕРИМ',
+            footerTitle: "АЙБЕК ✦ АЙГЕРИМ",
+            dateISO: "2027-06-26T16:00:00",
+            dateText: "26 июня 2027",
+            city: "Алматы",
+            tagline: "В гармонии с природой",
+            gatherTime: "16:00",
+            mainTime: "17:00",
+            mainTimeLabel: "Церемония",
+            dressMen: "Льняные костюмы, светлые тона",
+            dressWomen: "Вечерние платья, пастельные тона",
+            placeName: "ЭКО-ПАРК «ЛЕСНАЯ СКАЗКА»",
+            placeAddress: "Алматинская область, с. Карагайлы",
+            maps: {
+                yandex: "https://yandex.kz/maps",
+                google: "https://google.com/maps",
+                gis2: "https://2gis.kz"
+            },
+            person1: {
+                name: "Айбек",
+                role: "ЖЕНИХ",
+                phoneDisplay: "+7 (777) 111-22-33",
+                waNumber: "77771112233"
+            },
+            person2: {
+                name: "Айгерим",
+                role: "НЕВЕСТА",
+                phoneDisplay: "+7 (777) 444-55-66",
+                waNumber: "77774445566"
+            },
+            organizer: {
+                name: "Айгуль",
+                phoneDisplay: "+7 (777) 123-45-67",
+                waNumber: "77771234567"
+            },
+            musicUrl: "https://assets.mixkit.co/music/854/854.mp3",
+            // Если заполнить googleScriptUrl — заявки уйдут туда; если оставить пустым — откроется WhatsApp организатора
+            googleScriptUrl: ""
+        };
+
+        // 1. Персональное обращение по ссылке (?to=Имя)
+        (function initGuestGreeting() {
+            const guest = new URLSearchParams(window.location.search).get("to");
+            const el = document.getElementById("guestGreeting");
+            if (guest && guest.trim() && el) {
+                el.textContent = `Дорогой(ая), ${guest.trim()}!`;
+                el.style.display = "block";
+            }
+        })();
+
+        // 2. Подстановка данных из конфига
+        (function applyConfig() {
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val !== undefined) el.textContent = val;
+            };
+            const setHTML = (id, val) => {
+                const el = document.getElementById(id);
+                if (el && val !== undefined) el.innerHTML = val;
+            };
+
+            setText("heroPre", EVENT_CONFIG.preTitle);
+            setHTML("heroTitle", EVENT_CONFIG.titleHTML);
+            setText("heroDate", EVENT_CONFIG.dateText);
+
+            setText("dressMen", EVENT_CONFIG.dressMen);
+            setText("dressWomen", EVENT_CONFIG.dressWomen);
+
+            setText("locName", EVENT_CONFIG.placeName);
+            setText("locAddress", EVENT_CONFIG.placeAddress);
+            if (document.getElementById("btnYandex")) document.getElementById("btnYandex").href = EVENT_CONFIG.maps.yandex;
+            if (document.getElementById("btnGoogle")) document.getElementById("btnGoogle").href = EVENT_CONFIG.maps.google;
+            if (document.getElementById("btn2gis")) document.getElementById("btn2gis").href = EVENT_CONFIG.maps.gis2;
+
+            setText("person1Name", EVENT_CONFIG.person1.name);
+            setText("person1Role", EVENT_CONFIG.person1.role);
+            setText("person1PhoneText", EVENT_CONFIG.person1.phoneDisplay);
+            if (document.getElementById("person1Wa")) {
+                document.getElementById("person1Wa").href = `https://wa.me/${EVENT_CONFIG.person1.waNumber}`;
+            }
+
+            setText("person2Name", EVENT_CONFIG.person2.name);
+            setText("person2Role", EVENT_CONFIG.person2.role);
+            setText("person2PhoneText", EVENT_CONFIG.person2.phoneDisplay);
+            if (document.getElementById("person2Wa")) {
+                document.getElementById("person2Wa").href = `https://wa.me/${EVENT_CONFIG.person2.waNumber}`;
+            }
+
+            const orgBlock = document.getElementById("organizerBlock");
+            if (EVENT_CONFIG.organizer && EVENT_CONFIG.organizer.name) {
+                setText("organizerText", `Организатор — ${EVENT_CONFIG.organizer.name}`);
+                setText("organizerPhoneText", EVENT_CONFIG.organizer.phoneDisplay);
+                if (document.getElementById("organizerWa")) {
+                    document.getElementById("organizerWa").href = `https://wa.me/${EVENT_CONFIG.organizer.waNumber}`;
+                }
+            } else if (orgBlock) {
+                orgBlock.style.display = "none";
+            }
+
+            setText("footerTitle", EVENT_CONFIG.footerTitle);
+            setText("footerSub", `${EVENT_CONFIG.dateText} • ${EVENT_CONFIG.city}`);
+            setText("footerTagline", EVENT_CONFIG.tagline);
+
+            const musicSrc = document.getElementById("musicSource");
+            const bgMusic = document.getElementById("bgMusic");
+            if (musicSrc && bgMusic && EVENT_CONFIG.musicUrl) {
+                musicSrc.src = EVENT_CONFIG.musicUrl;
+                bgMusic.load();
+            }
+        })();
+
+        // 3. Автоматический календарь
+        (function renderCalendar() {
+            const d = new Date(EVENT_CONFIG.dateISO);
+            if (isNaN(d)) return;
+
+            const months = [
+                "ЯНВАРЯ", "ФЕВРАЛЯ", "МАРТА", "АПРЕЛЯ", "МАЯ", "ИЮНЯ",
+                "ИЮЛЯ", "АВГУСТА", "СЕНТЯБРЯ", "ОКТЯБРЯ", "НОЯБРЯ", "ДЕКАБРЯ"
+            ];
+            const dayNum = d.getDate();
+            const monthIdx = d.getMonth();
+            const year = d.getFullYear();
+
+            const calDay = document.getElementById("calDay");
+            const calMonthYear = document.getElementById("calMonthYear");
+            const calDays = document.getElementById("calDays");
+            const calTimes = document.getElementById("calTimes");
+
+            if (calDay) calDay.textContent = dayNum;
+            if (calMonthYear) calMonthYear.textContent = `${months[monthIdx]} ${year}`;
+            if (calTimes) {
+                calTimes.innerHTML =
+                    `<div><strong>Сбор:</strong> ${EVENT_CONFIG.gatherTime}</div>` +
+                    `<div><strong>${EVENT_CONFIG.mainTimeLabel}:</strong> ${EVENT_CONFIG.mainTime}</div>`;
+            }
+
+            if (!calDays) return;
+            const firstDay = new Date(year, monthIdx, 1).getDay();
+            const offset = firstDay === 0 ? 6 : firstDay - 1;
+            const daysInMonth = new Date(year, monthIdx + 1, 0).getDate();
+
+            let html = "";
+            for (let i = 0; i < offset; i++) html += "<div></div>";
+            for (let i = 1; i <= daysInMonth; i++) {
+                const cls = i === dayNum ? ' class="calendar-day highlight"' : "";
+                html += `<div${cls}>${i}</div>`;
+            }
+            calDays.innerHTML = html;
+        })();
+
+        // 4. Таймер без ухода в минус
         function updateTimer() {
-            const wedding = new Date('2026-06-26T16:00:00').getTime();
-            const now = new Date().getTime();
-            const diff = wedding - now;
-            
-            document.getElementById('days').textContent = Math.floor(diff/(1000*60*60*24)).toString().padStart(2,'0');
-            document.getElementById('hours').textContent = Math.floor((diff%(1000*60*60*24))/(1000*60*60)).toString().padStart(2,'0');
-            document.getElementById('minutes').textContent = Math.floor((diff%(1000*60*60))/(1000*60)).toString().padStart(2,'0');
-            document.getElementById('seconds').textContent = Math.floor((diff%(1000*60))/1000).toString().padStart(2,'0');
+            const target = new Date(EVENT_CONFIG.dateISO).getTime();
+            const diff = Math.max(0, target - Date.now());
+
+            document.getElementById("days").textContent = Math.floor(diff / 86400000).toString().padStart(2, "0");
+            document.getElementById("hours").textContent = Math.floor((diff % 86400000) / 3600000).toString().padStart(2, "0");
+            document.getElementById("minutes").textContent = Math.floor((diff % 3600000) / 60000).toString().padStart(2, "0");
+            document.getElementById("seconds").textContent = Math.floor((diff % 60000) / 1000).toString().padStart(2, "0");
         }
         updateTimer();
         setInterval(updateTimer, 1000);
-        
-        // Музыка
+
+        // 5. Музыка по клику
         let playing = false;
-        const music = document.getElementById('bgMusic');
-        const btn = document.getElementById('musicToggle');
-        
-        btn.addEventListener('click', () => {
-            if(playing) {
+        const music = document.getElementById("bgMusic");
+        const btn = document.getElementById("musicToggle");
+
+        btn.addEventListener("click", () => {
+            if (playing) {
                 music.pause();
                 btn.innerHTML = '<i class="fas fa-music"></i> <span>Музыка</span>';
             } else {
-                music.play();
+                music.play().catch(() => {});
                 btn.innerHTML = '<i class="fas fa-pause"></i> <span>Пауза</span>';
             }
             playing = !playing;
         });
-        
-        // Автостарт
-        window.addEventListener('load', () => {
-            music.play().then(() => {
-                playing = true;
-                btn.innerHTML = '<i class="fas fa-pause"></i> <span>Пауза</span>';
-            }).catch(() => {});
-        });
-        
-        // ФОРМА — ВСТАВЬ СВОЮ ССЫЛКУ
-        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/ВАША_ССЫЛКА/exec';
-        
-        document.getElementById('rsvpForm').addEventListener('submit', async function(e) {
+
+        // 6. Форма RSVP
+        document.getElementById("rsvpForm").addEventListener("submit", async function (e) {
             e.preventDefault();
-            
-            const submitBtn = this.querySelector('.submit-btn');
-            const originalText = submitBtn.innerHTML;
-            
-            const formData = {
-                name: document.getElementById('name').value,
-                phone: document.getElementById('phone').value,
-                guests: document.getElementById('guests').value,
-                message: document.getElementById('message').value,
-                wedding: 'Айбек и Айгерим - Эко-свадьба 26.06.2026'
-            };
-            
-            submitBtn.innerHTML = 'Отправка...';
-            submitBtn.disabled = true;
-            
-            try {
-                await fetch(GOOGLE_SCRIPT_URL, {
-                    method: 'POST',
-                    mode: 'no-cors',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(formData)
-                });
-                
-                document.getElementById('formResponse').innerHTML = `
-                    <div style="color: #7f8c6b; padding: 15px; border: 1px solid #7f8c6b;">
-                        <i class="fas fa-check-circle"></i> Спасибо, ${formData.name}! Ждем вас 🌿
-                    </div>
-                `;
-                
+
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const guests = document.getElementById("guests").value;
+            const message = document.getElementById("message").value.trim();
+            const respBox = document.getElementById("formResponse");
+
+            if (!EVENT_CONFIG.googleScriptUrl) {
+                const targetWa = (EVENT_CONFIG.organizer && EVENT_CONFIG.organizer.waNumber) || EVENT_CONFIG.person1.waNumber;
+                const text =
+                    `Здравствуйте! Подтверждаю участие (${EVENT_CONFIG.footerTitle}):\n` +
+                    `• Имя: ${name}\n` +
+                    `• Телефон: ${phone}\n` +
+                    `• Гостей: ${guests}` +
+                    (message ? `\n• Пожелание: ${message}` : "");
+
+                window.open(`https://wa.me/${targetWa}?text=${encodeURIComponent(text)}`, "_blank");
+                respBox.innerHTML = `<div style="color: #7f8c6b; padding: 15px; border: 1px solid #7f8c6b;">Открыли WhatsApp для отправки подтверждения, ${name}!</div>`;
                 this.reset();
-                
-            } catch (error) {
-                document.getElementById('formResponse').innerHTML = `
-                    <div style="color: #b85c38; padding: 15px; border: 1px solid #b85c38;">
-                        <i class="fas fa-exclamation-triangle"></i> Ошибка. Позвоните нам.
-                    </div>
-                `;
+                return;
             }
-            
-            submitBtn.innerHTML = originalText;
-            submitBtn.disabled = false;
+
+            const submitBtn = this.querySelector(".submit-btn");
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = "Отправка...";
+            submitBtn.disabled = true;
+
+            try {
+                await fetch(EVENT_CONFIG.googleScriptUrl, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({ name, phone, guests, message, event: EVENT_CONFIG.footerTitle })
+                });
+                respBox.innerHTML = `<div style="color: #7f8c6b; padding: 15px; border: 1px solid #7f8c6b;"><i class="fas fa-check-circle"></i> Спасибо, ${name}! Ждем вас</div>`;
+                this.reset();
+            } catch (err) {
+                respBox.innerHTML = `<div style="color: #b85c38; padding: 15px; border: 1px solid #b85c38;"><i class="fas fa-exclamation-triangle"></i> Ошибка отправки. Напишите нам в WhatsApp.</div>`;
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
         });
     </script>
 </body>
